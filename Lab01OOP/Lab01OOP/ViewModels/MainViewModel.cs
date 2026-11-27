@@ -7,14 +7,13 @@ using System.Runtime.CompilerServices;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Collections;
-using System.Collections.Generic;
+using System.Collections.Generic; // почему не отправляются изменения на гит проверка
 
 namespace Lab01OOP.ViewModels
 {
     public class MainViewModel : INotifyPropertyChanged
     {
         // Вкладка "Основное" 
-
         public ObservableCollection<ThemeOption> Themes { get; } =
             new ObservableCollection<ThemeOption>
             {
