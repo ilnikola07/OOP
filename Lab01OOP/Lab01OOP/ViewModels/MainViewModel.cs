@@ -7,7 +7,7 @@ using System.Runtime.CompilerServices;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Collections;
-using System.Collections.Generic; // почему не отправляются изменения на гит проверка
+using System.Collections.Generic;
 
 namespace Lab01OOP.ViewModels
 {
