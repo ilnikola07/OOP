@@ -3,7 +3,7 @@ using System.Windows.Input;
 
 namespace Lab01OOP.ViewModels
 {
-    public class RelayCommand : ICommand
+    public class RelayCommand : ICommand // Обёртка над интерфейсом ICommand
     {
         private readonly Action<object> _execute; // Что сделать при клике
         private readonly Predicate<object> _canExecute; // Можно ли кликнуть

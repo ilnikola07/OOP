@@ -7,10 +7,13 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"      
         xmlns:vm="clr-namespace:Lab01OOP.ViewModels"
+        xmlns:ext="clr-namespace:Lab01OOP.TranslateExt"
+
         mc:Ignorable="d"
         FontFamily="{Binding SelectedFont}"
+        FontSize="{Binding FontSize}"
         Background="{DynamicResource BackgroundBrush}"
-        Foreground="{DynamicResource TextPrimaryBrush}" Title="{Tr 'App.Title'}" Height="750" Width="1100">
+        Foreground="{DynamicResource TextPrimaryBrush}" Title="{ext:LocTr 'App.Title'}" Height="750" Width="1100">
 
     <!-- Подключение ViewModel -->
     <Window.DataContext>
@@ -28,31 +31,31 @@
         <TabControl>
 
             <!-- ВКЛАДКА 1: Основное -->
-            <TabItem Header="{Tr 'Tab.Main'}">
+            <TabItem Header="{ext:LocTr 'Tab.Main'}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="10">
-                        <GroupBox Header="{Tr 'Settings.Personalization'}">
+                        <GroupBox Header="{ext:LocTr 'Settings.Personalization'}">
                             <StackPanel>
-                                <TextBlock Text="{Tr 'Settings.Theme'}" Style="{DynamicResource BodyTextStyle}"/>
+                                <TextBlock Text="{ext:LocTr 'Settings.Theme'}" Style="{DynamicResource BodyTextStyle}"/>
                                 <ComboBox Width="250" HorizontalAlignment="Left" Margin="0,0,0,10" DisplayMemberPath="Title"
                               ItemsSource="{Binding Themes}"
                               SelectedItem="{Binding SelectedTheme}"/>
 
-                                <TextBlock Text="{Tr 'Settings.Language'}" Style="{DynamicResource BodyTextStyle}"/>
+                                <TextBlock Text="{ext:LocTr 'Settings.Language'}" Style="{DynamicResource BodyTextStyle}"/>
                                 <ComboBox Width="250" HorizontalAlignment="Left"
                               ItemsSource="{Binding Languages}"
                               SelectedItem="{Binding SelectedLanguage}"/>
                             </StackPanel>
                         </GroupBox>
 
-                        <GroupBox Header="{Tr 'Settings.Fonts'}">
+                        <GroupBox Header="{ext:LocTr 'Settings.Fonts'}">
                             <StackPanel>
-                                <TextBlock Text="{Tr 'Settings.Font'}" Style="{DynamicResource BodyTextStyle}"/>
+                                <TextBlock Text="{ext:LocTr 'Settings.Font'}" Style="{DynamicResource BodyTextStyle}"/>
                                 <ComboBox Width="250" HorizontalAlignment="Left" Margin="0,0,0,15"
                               ItemsSource="{Binding Fonts}"
                               SelectedItem="{Binding SelectedFont}"/>
 
-                                <TextBlock Text="{Tr 'Settings.FontSize'}" Style="{DynamicResource BodyTextStyle}"/>
+                                <TextBlock Text="{ext:LocTr 'Settings.FontSize'}" Style="{DynamicResource BodyTextStyle}"/>
                                 <StackPanel Orientation="Horizontal">
                                     <Slider Width="250" Minimum="8" Maximum="32"
                                 Value="{Binding FontSize, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
@@ -68,121 +71,121 @@
 
 
             <!-- ВКЛАДКА 2: Цветовая палитра -->
-            <TabItem Header="{Tr 'Tab.Palette'}">
+            <TabItem Header="{ext:LocTr 'Tab.Palette'}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="10">
                         <!-- Использование стиля заголовка и привязка к теме -->
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
-                            <TextBlock Text="{Tr 'Palette.CurrentTheme'}" Style="{DynamicResource Heading2Style}" Margin="0"/>
+                            <TextBlock Text="{ext:LocTr 'Palette.CurrentTheme'}" Style="{DynamicResource Heading2Style}" Margin="0"/>
                             <TextBlock Text="{Binding SelectedTheme.Title}" Style="{DynamicResource Heading2Style}" Margin="0"/>
                         </StackPanel>
 
-                        <GroupBox Header="{Tr 'Palette.MainAndIndicator'}">
+                        <GroupBox Header="{ext:LocTr 'Palette.MainAndIndicator'}">
                             <WrapPanel>
                                 <Border Width="120" Height="80" Background="{DynamicResource BackgroundBrush}" 
                             Margin="5" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
-                                    <TextBlock Text="{Tr 'Palette.Main'}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{ext:LocTr 'Palette.Main'}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
                                 <Border Width="120" Height="80" Background="{DynamicResource PrimaryBrush}" Margin="5">
-                                    <TextBlock Text="{Tr 'Palette.Accent'}" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White"/>
+                                    <TextBlock Text="{ext:LocTr 'Palette.Accent'}" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White"/>
                                 </Border>
                                 <Border Width="120" Height="80" Background="{DynamicResource SuccessBrush}" Margin="5">
-                                    <TextBlock Text="{Tr 'Palette.Success'}" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White"/>
+                                    <TextBlock Text="{ext:LocTr 'Palette.Success'}" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White"/>
                                 </Border>
                                 <Border Width="120" Height="80" Background="{DynamicResource ErrorBrush}" Margin="5">
-                                    <TextBlock Text="{Tr 'Palette.Error'}" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White"/>
+                                    <TextBlock Text="{ext:LocTr 'Palette.Error'}" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White"/>
                                 </Border>
                                 <Border Width="120" Height="80" Background="{DynamicResource InfoBrush}" Margin="5">
-                                    <TextBlock Text="{Tr 'Palette.Info'}" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White"/>
+                                    <TextBlock Text="{ext:LocTr 'Palette.Info'}" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White"/>
                                 </Border>
                             </WrapPanel>
                         </GroupBox>
 
-                        <TextBlock Text="{Tr 'Palette.ShadesTitle'}" 
+                        <TextBlock Text="{ext:LocTr 'Palette.ShadesTitle'}" 
                        Style="{DynamicResource Heading3Style}" Margin="0,10,0,10"/>
 
                         <!-- Таблицы с оттенками используют автоматический стиль DataGrid из ресурсов -->
-                        <GroupBox Header="{Tr 'Palette.GroupMain'}">
+                        <GroupBox Header="{ext:LocTr 'Palette.GroupMain'}">
                             <DataGrid ItemsSource="{Binding ShadesMain}" AutoGenerateColumns="False"
                           HeadersVisibility="Column" CanUserAddRows="False" IsReadOnly="True" MaxHeight="300">
                                 <DataGrid.Columns>
-                                    <DataGridTemplateColumn Header="{Tr 'Palette.ColColor'}" Width="100">
+                                    <DataGridTemplateColumn Header="{ext:LocTr 'Palette.ColColor'}" Width="100">
                                         <DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
                                                 <Border Background="{Binding ColorBrush}" Height="20" Margin="2" BorderBrush="LightGray" BorderThickness="1"/>
                                             </DataTemplate>
                                         </DataGridTemplateColumn.CellTemplate>
                                     </DataGridTemplateColumn>
-                                    <DataGridTextColumn Header="{Tr 'Palette.ColRgb'}" Binding="{Binding RgbCode}" Width="*"/>
-                                    <DataGridTextColumn Header="{Tr 'Palette.ColName'}" Binding="{Binding Name}" Width="*"/>
+                                    <DataGridTextColumn Header="{ext:LocTr 'Palette.ColRgb'}" Binding="{Binding RgbCode}" Width="*"/>
+                                    <DataGridTextColumn Header="{ext:LocTr 'Palette.ColName'}" Binding="{Binding Name}" Width="*"/>
                                 </DataGrid.Columns>
                             </DataGrid>
                         </GroupBox>
 
-                        <GroupBox Header="{Tr 'Palette.GroupAccent'}">
+                        <GroupBox Header="{ext:LocTr 'Palette.GroupAccent'}">
                             <DataGrid ItemsSource="{Binding ShadesAccent}" AutoGenerateColumns="False"
               HeadersVisibility="Column" CanUserAddRows="False" IsReadOnly="True" MaxHeight="300">
                                 <DataGrid.Columns>
-                                    <DataGridTemplateColumn Header="{Tr 'Palette.ColColor'}" Width="100">
+                                    <DataGridTemplateColumn Header="{ext:LocTr 'Palette.ColColor'}" Width="100">
                                         <DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
                                                 <Border Background="{Binding ColorBrush}" Height="20" Margin="2" BorderBrush="LightGray" BorderThickness="1"/>
                                             </DataTemplate>
                                         </DataGridTemplateColumn.CellTemplate>
                                     </DataGridTemplateColumn>
-                                    <DataGridTextColumn Header="{Tr 'Palette.ColRgb'}" Binding="{Binding RgbCode}" Width="*"/>
-                                    <DataGridTextColumn Header="{Tr 'Palette.ColName'}" Binding="{Binding Name}" Width="*"/>
+                                    <DataGridTextColumn Header="{ext:LocTr 'Palette.ColRgb'}" Binding="{Binding RgbCode}" Width="*"/>
+                                    <DataGridTextColumn Header="{ext:LocTr 'Palette.ColName'}" Binding="{Binding Name}" Width="*"/>
                                 </DataGrid.Columns>
                             </DataGrid>
                         </GroupBox>
 
-                        <GroupBox Header="{Tr 'Palette.GroupSuccess'}">
+                        <GroupBox Header="{ext:LocTr 'Palette.GroupSuccess'}">
                             <DataGrid ItemsSource="{Binding ShadesSuccess}" AutoGenerateColumns="False"
               HeadersVisibility="Column" CanUserAddRows="False" IsReadOnly="True" MaxHeight="300">
                                 <DataGrid.Columns>
-                                    <DataGridTemplateColumn Header="{Tr 'Palette.ColColor'}" Width="100">
+                                    <DataGridTemplateColumn Header="{ext:LocTr 'Palette.ColColor'}" Width="100">
                                         <DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
                                                 <Border Background="{Binding ColorBrush}" Height="20" Margin="2" BorderBrush="LightGray" BorderThickness="1"/>
                                             </DataTemplate>
                                         </DataGridTemplateColumn.CellTemplate>
                                     </DataGridTemplateColumn>
-                                    <DataGridTextColumn Header="{Tr 'Palette.ColRgb'}" Binding="{Binding RgbCode}" Width="*"/>
-                                    <DataGridTextColumn Header="{Tr 'Palette.ColName'}" Binding="{Binding Name}" Width="*"/>
+                                    <DataGridTextColumn Header="{ext:LocTr 'Palette.ColRgb'}" Binding="{Binding RgbCode}" Width="*"/>
+                                    <DataGridTextColumn Header="{ext:LocTr 'Palette.ColName'}" Binding="{Binding Name}" Width="*"/>
                                 </DataGrid.Columns>
                             </DataGrid>
                         </GroupBox>
 
-                        <GroupBox Header="{Tr 'Palette.GroupError'}">
+                        <GroupBox Header="{ext:LocTr 'Palette.GroupError'}">
                             <DataGrid ItemsSource="{Binding ShadesError}" AutoGenerateColumns="False"
               HeadersVisibility="Column" CanUserAddRows="False" IsReadOnly="True" MaxHeight="300">
                                 <DataGrid.Columns>
-                                    <DataGridTemplateColumn Header="{Tr 'Palette.ColColor'}" Width="100">
+                                    <DataGridTemplateColumn Header="{ext:LocTr 'Palette.ColColor'}" Width="100">
                                         <DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
                                                 <Border Background="{Binding ColorBrush}" Height="20" Margin="2" BorderBrush="LightGray" BorderThickness="1"/>
                                             </DataTemplate>
                                         </DataGridTemplateColumn.CellTemplate>
                                     </DataGridTemplateColumn>
-                                    <DataGridTextColumn Header="{Tr 'Palette.ColRgb'}" Binding="{Binding RgbCode}" Width="*"/>
-                                    <DataGridTextColumn Header="{Tr 'Palette.ColName'}" Binding="{Binding Name}" Width="*"/>
+                                    <DataGridTextColumn Header="{ext:LocTr 'Palette.ColRgb'}" Binding="{Binding RgbCode}" Width="*"/>
+                                    <DataGridTextColumn Header="{ext:LocTr 'Palette.ColName'}" Binding="{Binding Name}" Width="*"/>
                                 </DataGrid.Columns>
                             </DataGrid>
                         </GroupBox>
 
-                        <GroupBox Header="{Tr 'Palette.GroupInfo'}">
+                        <GroupBox Header="{ext:LocTr 'Palette.GroupInfo'}">
                             <DataGrid ItemsSource="{Binding ShadesInfo}" AutoGenerateColumns="False"
                           HeadersVisibility="Column" CanUserAddRows="False" IsReadOnly="True" MaxHeight="300">
                                 <DataGrid.Columns>
-                                    <DataGridTemplateColumn Header="{Tr 'Palette.ColColor'}" Width="100">
+                                    <DataGridTemplateColumn Header="{ext:LocTr 'Palette.ColColor'}" Width="100">
                                         <DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
                                                 <Border Background="{Binding ColorBrush}" Height="20" Margin="2" BorderBrush="LightGray" BorderThickness="1"/>
                                             </DataTemplate>
                                         </DataGridTemplateColumn.CellTemplate>
                                     </DataGridTemplateColumn>
-                                    <DataGridTextColumn Header="{Tr 'Palette.ColRgb'}" Binding="{Binding RgbCode}" Width="*"/>
-                                    <DataGridTextColumn Header="{Tr 'Palette.ColName'}" Binding="{Binding Name}" Width="*"/>
+                                    <DataGridTextColumn Header="{ext:LocTr 'Palette.ColRgb'}" Binding="{Binding RgbCode}" Width="*"/>
+                                    <DataGridTextColumn Header="{ext:LocTr 'Palette.ColName'}" Binding="{Binding Name}" Width="*"/>
                                 </DataGrid.Columns>
                             </DataGrid>
                         </GroupBox>
@@ -191,14 +194,14 @@
             </TabItem>
 
             <!-- ВКЛАДКА 3: Элементы управления -->
-            <TabItem Header="{Tr 'Tab.Controls'}">
+            <TabItem Header="{ext:LocTr 'Tab.Controls'}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="10">
-                        <Expander Header="{Tr 'Controls.ExpButtons'}" IsExpanded="True" Margin="0,0,0,10">
+                        <Expander Header="{ext:LocTr 'Controls.ExpButtons'}" IsExpanded="True" Margin="0,0,0,10">
                             <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
                                 <StackPanel Orientation="Horizontal" Margin="5">
                                     <StackPanel Margin="5">
-                                        <TextBlock Text="{Tr 'Controls.Accent'}" FontWeight="Bold" Background="{DynamicResource PrimaryBrush}" 
+                                        <TextBlock Text="{ext:LocTr 'Controls.Accent'}" FontWeight="Bold" Background="{DynamicResource PrimaryBrush}" 
                                        Foreground="White" Padding="5" HorizontalAlignment="Center"/>
                                         <Grid Margin="0,5,0,0">
                                             <Grid.ColumnDefinitions>
@@ -214,25 +217,25 @@
                                             </Grid.RowDefinitions>
 
                                             <!-- Кнопки используют стиль PrimaryButtonStyle -->
-                                            <Button Grid.Row="0" Grid.Column="0" Content="{Tr 'Controls.Normal'}" Style="{DynamicResource PrimaryButtonStyle}"/>
-                                            <Button Grid.Row="0" Grid.Column="1" Content="{Tr 'Controls.Pressed'}" Background="#005A9E" Foreground="White" Padding="12,6" Margin="5" Cursor="Hand"/>
-                                            <Button Grid.Row="0" Grid.Column="2" Content="{Tr 'Controls.Loading'}" Background="#4FADFF" Foreground="Black" Padding="12,6" Margin="5" Cursor="Hand"/>
-                                            <Button Grid.Row="0" Grid.Column="3" Content="{Tr 'Controls.Disabled'}" IsEnabled="False" Padding="12,6" Margin="5"/>
+                                            <Button Grid.Row="0" Grid.Column="0" Content="{ext:LocTr 'Controls.Normal'}" Style="{DynamicResource PrimaryButtonStyle}"/>
+                                            <Button Grid.Row="0" Grid.Column="1" Content="{ext:LocTr 'Controls.Pressed'}" Background="#005A9E" Foreground="White" Padding="12,6" Margin="5" Cursor="Hand"/>
+                                            <Button Grid.Row="0" Grid.Column="2" Content="{ext:LocTr 'Controls.Loading'}" Background="#4FADFF" Foreground="Black" Padding="12,6" Margin="5" Cursor="Hand"/>
+                                            <Button Grid.Row="0" Grid.Column="3" Content="{ext:LocTr 'Controls.Disabled'}" IsEnabled="False" Padding="12,6" Margin="5"/>
 
-                                            <Button Grid.Row="1" Grid.Column="0" Content="{Tr 'Controls.Normal'}" Background="White" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="1" Padding="12,6" Margin="5" Cursor="Hand"/>
-                                            <Button Grid.Row="1" Grid.Column="1" Content="{Tr 'Controls.Pressed'}" Background="#E6F2FF" BorderBrush="#005A9E" BorderThickness="1" Padding="12,6" Margin="5" Cursor="Hand"/>
-                                            <Button Grid.Row="1" Grid.Column="2" Content="{Tr 'Controls.Loading'}" Background="#E6F2FF" BorderBrush="#4FADFF" BorderThickness="1" Padding="12,6" Margin="5" Cursor="Hand"/>
-                                            <Button Grid.Row="1" Grid.Column="3" Content="{Tr 'Controls.Disabled'}" IsEnabled="False" Background="#F5F5F5" BorderBrush="#CCCCCC" BorderThickness="1" Padding="12,6" Margin="5"/>
+                                            <Button Grid.Row="1" Grid.Column="0" Content="{ext:LocTr 'Controls.Normal'}" Background="White" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="1" Padding="12,6" Margin="5" Cursor="Hand"/>
+                                            <Button Grid.Row="1" Grid.Column="1" Content="{ext:LocTr 'Controls.Pressed'}" Background="#E6F2FF" BorderBrush="#005A9E" BorderThickness="1" Padding="12,6" Margin="5" Cursor="Hand"/>
+                                            <Button Grid.Row="1" Grid.Column="2" Content="{ext:LocTr 'Controls.Loading'}" Background="#E6F2FF" BorderBrush="#4FADFF" BorderThickness="1" Padding="12,6" Margin="5" Cursor="Hand"/>
+                                            <Button Grid.Row="1" Grid.Column="3" Content="{ext:LocTr 'Controls.Disabled'}" IsEnabled="False" Background="#F5F5F5" BorderBrush="#CCCCCC" BorderThickness="1" Padding="12,6" Margin="5"/>
 
-                                            <Button Grid.Row="2" Grid.Column="0" Content="{Tr 'Controls.Normal'}" Background="Transparent" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="1" Padding="12,6" Margin="5" Cursor="Hand"/>
-                                            <Button Grid.Row="2" Grid.Column="1" Content="{Tr 'Controls.Pressed'}" Background="Transparent" BorderBrush="#005A9E" BorderThickness="1" Padding="12,6" Margin="5" Cursor="Hand"/>
-                                            <Button Grid.Row="2" Grid.Column="2" Content="{Tr 'Controls.Loading'}" Background="Transparent" BorderBrush="#4FADFF" BorderThickness="1" Padding="12,6" Margin="5" Cursor="Hand"/>
-                                            <Button Grid.Row="2" Grid.Column="3" Content="{Tr 'Controls.Disabled'}" IsEnabled="False" Background="Transparent" BorderBrush="#CCCCCC" BorderThickness="1" Padding="12,6" Margin="5"/>
+                                            <Button Grid.Row="2" Grid.Column="0" Content="{ext:LocTr 'Controls.Normal'}" Background="Transparent" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="1" Padding="12,6" Margin="5" Cursor="Hand"/>
+                                            <Button Grid.Row="2" Grid.Column="1" Content="{ext:LocTr 'Controls.Pressed'}" Background="Transparent" BorderBrush="#005A9E" BorderThickness="1" Padding="12,6" Margin="5" Cursor="Hand"/>
+                                            <Button Grid.Row="2" Grid.Column="2" Content="{ext:LocTr 'Controls.Loading'}" Background="Transparent" BorderBrush="#4FADFF" BorderThickness="1" Padding="12,6" Margin="5" Cursor="Hand"/>
+                                            <Button Grid.Row="2" Grid.Column="3" Content="{ext:LocTr 'Controls.Disabled'}" IsEnabled="False" Background="Transparent" BorderBrush="#CCCCCC" BorderThickness="1" Padding="12,6" Margin="5"/>
                                         </Grid>
                                     </StackPanel>
 
                                     <StackPanel Margin="5">
-                                        <TextBlock Text="{Tr 'Controls.Critical'}" FontWeight="Bold" Background="{DynamicResource ErrorBrush}" 
+                                        <TextBlock Text="{ext:LocTr 'Controls.Critical'}" FontWeight="Bold" Background="{DynamicResource ErrorBrush}" 
                                                    Foreground="White" Padding="5" HorizontalAlignment="Center"/>
                                         <Grid Margin="0,5,0,0">
                                             <Grid.ColumnDefinitions>
@@ -247,29 +250,29 @@
                                                 <RowDefinition/>
                                             </Grid.RowDefinitions>
 
-                                            <Button Grid.Row="0" Grid.Column="0" Content="{Tr 'Controls.Normal'}" Background="{DynamicResource ErrorBrush}" Foreground="White" Padding="12,6" Margin="5" Cursor="Hand"/>
-                                            <Button Grid.Row="0" Grid.Column="1" Content="{Tr 'Controls.Pressed'}" Background="#9A272B" Foreground="White" Padding="12,6" Margin="5" Cursor="Hand"/>
-                                            <Button Grid.Row="0" Grid.Column="2" Content="{Tr 'Controls.Loading'}" Background="#FF8A8A" Foreground="Black" Padding="12,6" Margin="5" Cursor="Hand"/>
-                                            <Button Grid.Row="0" Grid.Column="3" Content="{Tr 'Controls.Disabled'}" IsEnabled="False" Padding="12,6" Margin="5"/>
+                                            <Button Grid.Row="0" Grid.Column="0" Content="{ext:LocTr 'Controls.Normal'}" Background="{DynamicResource ErrorBrush}" Foreground="White" Padding="12,6" Margin="5" Cursor="Hand"/>
+                                            <Button Grid.Row="0" Grid.Column="1" Content="{ext:LocTr 'Controls.Pressed'}" Background="#9A272B" Foreground="White" Padding="12,6" Margin="5" Cursor="Hand"/>
+                                            <Button Grid.Row="0" Grid.Column="2" Content="{ext:LocTr 'Controls.Loading'}" Background="#FF8A8A" Foreground="Black" Padding="12,6" Margin="5" Cursor="Hand"/>
+                                            <Button Grid.Row="0" Grid.Column="3" Content="{ext:LocTr 'Controls.Disabled'}" IsEnabled="False" Padding="12,6" Margin="5"/>
 
-                                            <Button Grid.Row="1" Grid.Column="0" Content="{Tr 'Controls.Normal'}" Background="White" BorderBrush="{DynamicResource ErrorBrush}" BorderThickness="1" Padding="12,6" Margin="5" Cursor="Hand"/>
-                                            <Button Grid.Row="1" Grid.Column="1" Content="{Tr 'Controls.Pressed'}" Background="#FFEBEE" BorderBrush="#9A272B" BorderThickness="1" Padding="12,6" Margin="5" Cursor="Hand"/>
-                                            <Button Grid.Row="1" Grid.Column="2" Content="{Tr 'Controls.Loading'}" Background="#FFEBEE" BorderBrush="#FF8A8A" BorderThickness="1" Padding="12,6" Margin="5" Cursor="Hand"/>
-                                            <Button Grid.Row="1" Grid.Column="3" Content="{Tr 'Controls.Disabled'}" IsEnabled="False" Background="#F5F5F5" BorderBrush="#CCCCCC" BorderThickness="1" Padding="12,6" Margin="5"/>
+                                            <Button Grid.Row="1" Grid.Column="0" Content="{ext:LocTr 'Controls.Normal'}" Background="White" BorderBrush="{DynamicResource ErrorBrush}" BorderThickness="1" Padding="12,6" Margin="5" Cursor="Hand"/>
+                                            <Button Grid.Row="1" Grid.Column="1" Content="{ext:LocTr 'Controls.Pressed'}" Background="#FFEBEE" BorderBrush="#9A272B" BorderThickness="1" Padding="12,6" Margin="5" Cursor="Hand"/>
+                                            <Button Grid.Row="1" Grid.Column="2" Content="{ext:LocTr 'Controls.Loading'}" Background="#FFEBEE" BorderBrush="#FF8A8A" BorderThickness="1" Padding="12,6" Margin="5" Cursor="Hand"/>
+                                            <Button Grid.Row="1" Grid.Column="3" Content="{ext:LocTr 'Controls.Disabled'}" IsEnabled="False" Background="#F5F5F5" BorderBrush="#CCCCCC" BorderThickness="1" Padding="12,6" Margin="5"/>
 
-                                            <Button Grid.Row="2" Grid.Column="0" Content="{Tr 'Controls.Normal'}" Background="Transparent" Foreground="{DynamicResource TextPrimaryBrush}" BorderBrush="{DynamicResource ErrorBrush}" BorderThickness="1" Padding="12,6" Margin="5" Cursor="Hand"/>
-                                            <Button Grid.Row="2" Grid.Column="1" Content="{Tr 'Controls.Pressed'}" Background="Transparent" Foreground="{DynamicResource TextPrimaryBrush}" BorderBrush="#9A272B" BorderThickness="1" Padding="12,6" Margin="5" Cursor="Hand"/>
-                                            <Button Grid.Row="2" Grid.Column="2" Content="{Tr 'Controls.Loading'}" Background="Transparent" Foreground="{DynamicResource TextPrimaryBrush}" BorderBrush="#FF8A8A" BorderThickness="1" Padding="12,6" Margin="5" Cursor="Hand"/>
-                                            <Button Grid.Row="2" Grid.Column="3" Content="{Tr 'Controls.Disabled'}" IsEnabled="False" Background="Transparent" BorderBrush="#CCCCCC" BorderThickness="1" Padding="12,6" Margin="5"/>
+                                            <Button Grid.Row="2" Grid.Column="0" Content="{ext:LocTr 'Controls.Normal'}" Background="Transparent" Foreground="{DynamicResource TextPrimaryBrush}" BorderBrush="{DynamicResource ErrorBrush}" BorderThickness="1" Padding="12,6" Margin="5" Cursor="Hand"/>
+                                            <Button Grid.Row="2" Grid.Column="1" Content="{ext:LocTr 'Controls.Pressed'}" Background="Transparent" Foreground="{DynamicResource TextPrimaryBrush}" BorderBrush="#9A272B" BorderThickness="1" Padding="12,6" Margin="5" Cursor="Hand"/>
+                                            <Button Grid.Row="2" Grid.Column="2" Content="{ext:LocTr 'Controls.Loading'}" Background="Transparent" Foreground="{DynamicResource TextPrimaryBrush}" BorderBrush="#FF8A8A" BorderThickness="1" Padding="12,6" Margin="5" Cursor="Hand"/>
+                                            <Button Grid.Row="2" Grid.Column="3" Content="{ext:LocTr 'Controls.Disabled'}" IsEnabled="False" Background="Transparent" BorderBrush="#CCCCCC" BorderThickness="1" Padding="12,6" Margin="5"/>
                                         </Grid>
                                     </StackPanel>
 
                                     <StackPanel Margin="15,0,0,0">
-                                        <TextBlock Text="{Tr 'Controls.Switches'}" Style="{DynamicResource Heading3Style}"/>
+                                        <TextBlock Text="{ext:LocTr 'Controls.Switches'}" Style="{DynamicResource Heading3Style}"/>
                                         <WrapPanel>
-                                            <ToggleButton Content="{Tr 'Controls.Accent'}" Padding="10,5" Margin="5" Background="{DynamicResource PrimaryBrush}" Foreground="White"/>
-                                            <ToggleButton Content="{Tr 'Controls.Critical'}" Padding="10,5" Margin="5" Background="{DynamicResource ErrorBrush}" Foreground="White"/>
-                                            <ToggleButton Content="{Tr 'Controls.DisabledSwitch'}" Padding="10,5" Margin="5" IsEnabled="False"/>
+                                            <ToggleButton Content="{ext:LocTr 'Controls.Accent'}" Padding="10,5" Margin="5" Background="{DynamicResource PrimaryBrush}" Foreground="White"/>
+                                            <ToggleButton Content="{ext:LocTr 'Controls.Critical'}" Padding="10,5" Margin="5" Background="{DynamicResource ErrorBrush}" Foreground="White"/>
+                                            <ToggleButton Content="{ext:LocTr 'Controls.DisabledSwitch'}" Padding="10,5" Margin="5" IsEnabled="False"/>
                                         </WrapPanel>
                                     </StackPanel>
                                 </StackPanel>
@@ -277,12 +280,12 @@
                         </Expander>
 
 
-                        <Expander Header="{Tr 'Controls.ExpInputs'}" IsExpanded="True" Margin="0,0,0,10">
+                        <Expander Header="{ext:LocTr 'Controls.ExpInputs'}" IsExpanded="True" Margin="0,0,0,10">
                             <WrapPanel Margin="5">
                                 <StackPanel Margin="5">
                                     <Label Content="TextBox"/>
                                     <TextBox Width="180" 
-         Tag="{Tr 'Controls.EnterText'}" 
+         Tag="{ext:LocTr 'Controls.EnterText'}" 
          Text="{Binding Tag, RelativeSource={RelativeSource Self}, Mode=OneWay}"/>
 
                                 </StackPanel>
@@ -293,17 +296,17 @@
                                 <StackPanel Margin="5">
                                     <Label Content="ComboBox"/>
                                     <ComboBox Width="180" SelectedIndex="0">
-                                        <ComboBoxItem Content="{Tr 'Controls.Item1'}"/>
-                                        <ComboBoxItem Content="{Tr 'Controls.Item2'}"/>
-                                        <ComboBoxItem Content="{Tr 'Controls.Item3'}"/>
+                                        <ComboBoxItem Content="{ext:LocTr 'Controls.Item1'}"/>
+                                        <ComboBoxItem Content="{ext:LocTr 'Controls.Item2'}"/>
+                                        <ComboBoxItem Content="{ext:LocTr 'Controls.Item3'}"/>
                                     </ComboBox>
                                 </StackPanel>
                                 <StackPanel Margin="5">
                                     <Label Content="ListBox"/>
                                     <ListBox Width="180" Height="80">
-                                        <ListBoxItem Content="{Tr 'Controls.Item1'}"/>
-                                        <ListBoxItem Content="{Tr 'Controls.Item2'}"/>
-                                        <ListBoxItem Content="{Tr 'Controls.Item3'}"/>
+                                        <ListBoxItem Content="{ext:LocTr 'Controls.Item1'}"/>
+                                        <ListBoxItem Content="{ext:LocTr 'Controls.Item2'}"/>
+                                        <ListBoxItem Content="{ext:LocTr 'Controls.Item3'}"/>
                                     </ListBox>
                                 </StackPanel>
                                 <StackPanel Margin="5">
@@ -311,15 +314,15 @@
                                     <RichTextBox Width="280" Height="80">
                                         <FlowDocument>
                                             <Paragraph>
-                                                <TextBlock Text="{Tr 'Controls.RichThis'}"/>
+                                                <TextBlock Text="{ext:LocTr 'Controls.RichThis'}"/>
                                                 <Bold>
-                                                    <TextBlock Text="{Tr 'Controls.RichBold'}"/>
+                                                    <TextBlock Text="{ext:LocTr 'Controls.RichBold'}"/>
                                                 </Bold>
-                                                <TextBlock Text="{Tr 'Controls.RichAnd'}"/>
+                                                <TextBlock Text="{ext:LocTr 'Controls.RichAnd'}"/>
                                                 <Italic>
-                                                    <TextBlock Text="{Tr 'Controls.RichItalic'}"/>
+                                                    <TextBlock Text="{ext:LocTr 'Controls.RichItalic'}"/>
                                                 </Italic>
-                                                <TextBlock Text="{Tr 'Controls.RichTextEnd'}"/>
+                                                <TextBlock Text="{ext:LocTr 'Controls.RichTextEnd'}"/>
                                             </Paragraph>
 
                                         </FlowDocument>
@@ -328,75 +331,75 @@
                             </WrapPanel>
                         </Expander>
 
-                        <Expander Header="{Tr 'Controls.ExpText'}" IsExpanded="True" Margin="0,0,0,10">
+                        <Expander Header="{ext:LocTr 'Controls.ExpText'}" IsExpanded="True" Margin="0,0,0,10">
                             <StackPanel Margin="5">
-                                <TextBlock Text="{Tr 'Controls.H1'}" Style="{DynamicResource Heading1Style}"/>
-                                <TextBlock Text="{Tr 'Controls.H2'}" Style="{DynamicResource Heading2Style}"/>
-                                <TextBlock Text="{Tr 'Controls.H3'}" Style="{DynamicResource Heading3Style}"/>
-                                <TextBlock Text="{Tr 'Controls.Body'}" Style="{DynamicResource BodyTextStyle}"/>
-                                <TextBlock Text="{Tr 'Controls.Caption'}" Style="{DynamicResource CaptionStyle}"/>
+                                <TextBlock Text="{ext:LocTr 'Controls.H1'}" Style="{DynamicResource Heading1Style}"/>
+                                <TextBlock Text="{ext:LocTr 'Controls.H2'}" Style="{DynamicResource Heading2Style}"/>
+                                <TextBlock Text="{ext:LocTr 'Controls.H3'}" Style="{DynamicResource Heading3Style}"/>
+                                <TextBlock Text="{ext:LocTr 'Controls.Body'}" Style="{DynamicResource BodyTextStyle}"/>
+                                <TextBlock Text="{ext:LocTr 'Controls.Caption'}" Style="{DynamicResource CaptionStyle}"/>
                             </StackPanel>
                         </Expander>
                         <Expander Header="TreeView" IsExpanded="True" Margin="0,0,0,10">
                             <TreeView Width="250" Height="150" HorizontalAlignment="Left">
-                                <TreeViewItem Header="{Tr 'Controls.TreeRoot1'}">
-                                    <TreeViewItem Header="{Tr 'Controls.TreeSub1_1'}"/>
-                                    <TreeViewItem Header="{Tr 'Controls.TreeSub1_2'}">
-                                        <TreeViewItem Header="{Tr 'Controls.TreeNested1_2_1'}"/>
+                                <TreeViewItem Header="{ext:LocTr 'Controls.TreeRoot1'}">
+                                    <TreeViewItem Header="{ext:LocTr 'Controls.TreeSub1_1'}"/>
+                                    <TreeViewItem Header="{ext:LocTr 'Controls.TreeSub1_2'}">
+                                        <TreeViewItem Header="{ext:LocTr 'Controls.TreeNested1_2_1'}"/>
                                     </TreeViewItem>
                                 </TreeViewItem>
-                                <TreeViewItem Header="{Tr 'Controls.TreeRoot2'}">
-                                    <TreeViewItem Header="{Tr 'Controls.TreeSub2_1'}"/>
+                                <TreeViewItem Header="{ext:LocTr 'Controls.TreeRoot2'}">
+                                    <TreeViewItem Header="{ext:LocTr 'Controls.TreeSub2_1'}"/>
                                 </TreeViewItem>
                             </TreeView>
                         </Expander>
 
-                        <Expander Header="{Tr 'Controls.ExpDataGrid'}" IsExpanded="True" Margin="0,0,0,10">
+                        <Expander Header="{ext:LocTr 'Controls.ExpDataGrid'}" IsExpanded="True" Margin="0,0,0,10">
                             <DataGrid ItemsSource="{Binding SampleItems}" AutoGenerateColumns="False"
                                       CanUserAddRows="False" IsReadOnly="True" Height="180" Margin="5">
                                 <DataGrid.Columns>
                                     <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
-                                    <DataGridTextColumn Header="{Tr 'Controls.ColTitle'}" Binding="{Binding Title}" Width="*"/>
-                                    <DataGridCheckBoxColumn Header="{Tr 'Controls.ColActive'}" Binding="{Binding IsActive}" Width="80"/>
+                                    <DataGridTextColumn Header="{ext:LocTr 'Controls.ColTitle'}" Binding="{Binding Title}" Width="*"/>
+                                    <DataGridCheckBoxColumn Header="{ext:LocTr 'Controls.ColActive'}" Binding="{Binding IsActive}" Width="80"/>
                                 </DataGrid.Columns>
                             </DataGrid>
                         </Expander>
 
                         <Expander Header="ProgressBar" IsExpanded="True" Margin="0,0,0,10">
                             <StackPanel Margin="5">
-                                <TextBlock Text="{Tr 'Controls.ProgDeterminate'}" Style="{DynamicResource BodyTextStyle}"/>
+                                <TextBlock Text="{ext:LocTr 'Controls.ProgDeterminate'}" Style="{DynamicResource BodyTextStyle}"/>
                                 <ProgressBar Width="300" Height="20" Value="65" Maximum="100" HorizontalAlignment="Left" Margin="0,0,0,15"/>
-                                <TextBlock Text="{Tr 'Controls.ProgIndeterminate'}" Style="{DynamicResource BodyTextStyle}"/>
+                                <TextBlock Text="{ext:LocTr 'Controls.ProgIndeterminate'}" Style="{DynamicResource BodyTextStyle}"/>
                                 <ProgressBar Width="300" Height="20" IsIndeterminate="True" HorizontalAlignment="Left"/>
                             </StackPanel>
                         </Expander>
 
-                        <Expander Header="{Tr 'Controls.ExpTooltips'}" IsExpanded="True" Margin="0,0,0,10">
+                        <Expander Header="{ext:LocTr 'Controls.ExpTooltips'}" IsExpanded="True" Margin="0,0,0,10">
                             <StackPanel Margin="5">
-                                <Button Content="{Tr 'Controls.HoverButton'}" ToolTip="{Tr 'Controls.ButtonTooltip'}" Style="{DynamicResource PrimaryButtonStyle}" HorizontalAlignment="Left" Margin="0,0,0,8"/>
-                                <TextBlock Text="{Tr 'Controls.HoverText'}" ToolTip="{Tr 'Controls.TextTooltip'}" Style="{DynamicResource BodyTextStyle}"/>
+                                <Button Content="{ext:LocTr 'Controls.HoverButton'}" ToolTip="{ext:LocTr 'Controls.ButtonTooltip'}" Style="{DynamicResource PrimaryButtonStyle}" HorizontalAlignment="Left" Margin="0,0,0,8"/>
+                                <TextBlock Text="{ext:LocTr 'Controls.HoverText'}" ToolTip="{ext:LocTr 'Controls.TextTooltip'}" Style="{DynamicResource BodyTextStyle}"/>
                             </StackPanel>
                         </Expander>
 
-                        <Expander Header="{Tr 'Controls.ExpMenus'}" IsExpanded="True" Margin="0,0,0,10">
+                        <Expander Header="{ext:LocTr 'Controls.ExpMenus'}" IsExpanded="True" Margin="0,0,0,10">
                             <StackPanel Margin="5">
                                 <Menu Margin="0,0,0,15">
-                                    <MenuItem Header="{Tr 'Controls.MenuFile'}">
-                                        <MenuItem Header="{Tr 'Controls.MenuOpen'}"/>
-                                        <MenuItem Header="{Tr 'Controls.MenuSave'}"/>
-                                        <MenuItem Header="{Tr 'Controls.MenuExit'}"/>
+                                    <MenuItem Header="{ext:LocTr 'Controls.MenuFile'}">
+                                        <MenuItem Header="{ext:LocTr 'Controls.MenuOpen'}"/>
+                                        <MenuItem Header="{ext:LocTr 'Controls.MenuSave'}"/>
+                                        <MenuItem Header="{ext:LocTr 'Controls.MenuExit'}"/>
                                     </MenuItem>
-                                    <MenuItem Header="{Tr 'Controls.MenuEdit'}">
-                                        <MenuItem Header="{Tr 'Controls.MenuCopy'}"/>
-                                        <MenuItem Header="{Tr 'Controls.MenuPaste'}"/>
+                                    <MenuItem Header="{ext:LocTr 'Controls.MenuEdit'}">
+                                        <MenuItem Header="{ext:LocTr 'Controls.MenuCopy'}"/>
+                                        <MenuItem Header="{ext:LocTr 'Controls.MenuPaste'}"/>
                                     </MenuItem>
                                 </Menu>
-                                <Button Content="{Tr 'Controls.RightClickBtn'}" Style="{DynamicResource PrimaryButtonStyle}" HorizontalAlignment="Left">
+                                <Button Content="{ext:LocTr 'Controls.RightClickBtn'}" Style="{DynamicResource PrimaryButtonStyle}" HorizontalAlignment="Left">
                                     <Button.ContextMenu>
                                         <ContextMenu>
-                                            <MenuItem Header="{Tr 'Controls.CtxAction1'}"/>
-                                            <MenuItem Header="{Tr 'Controls.CtxAction2'}"/>
-                                            <MenuItem Header="{Tr 'Controls.CtxAction3'}"/>
+                                            <MenuItem Header="{ext:LocTr 'Controls.CtxAction1'}"/>
+                                            <MenuItem Header="{ext:LocTr 'Controls.CtxAction2'}"/>
+                                            <MenuItem Header="{ext:LocTr 'Controls.CtxAction3'}"/>
                                         </ContextMenu>
                                     </Button.ContextMenu>
                                 </Button>
@@ -408,10 +411,10 @@
 
 
             <!-- ВКЛАДКА 4: Контейнеры компоновки -->
-            <TabItem Header="{Tr 'Tab.Containers'}">
+            <TabItem Header="{ext:LocTr 'Tab.Containers'}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="10">
-                        <TextBlock Text="{Tr 'Containers.Grid'}" Style="{DynamicResource Heading3Style}"/>
+                        <TextBlock Text="{ext:LocTr 'Containers.Grid'}" Style="{DynamicResource Heading3Style}"/>
                         <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Height="100" Margin="0,0,0,15">
                             <Grid>
                                 <Grid.ColumnDefinitions>
@@ -429,7 +432,7 @@
                             </Grid>
                         </Border>
 
-                        <TextBlock Text="{Tr 'Containers.StackPanel'}" Style="{DynamicResource Heading3Style}"/>
+                        <TextBlock Text="{ext:LocTr 'Containers.StackPanel'}" Style="{DynamicResource Heading3Style}"/>
                         <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Height="100" Margin="0,0,0,15">
                             <StackPanel Orientation="Horizontal">
                                 <Rectangle Fill="Aquamarine" Width="100" Margin="5"/>
@@ -438,7 +441,7 @@
                             </StackPanel>
                         </Border>
 
-                        <TextBlock Text="{Tr 'Containers.WrapPanel'}" Style="{DynamicResource Heading3Style}"/>
+                        <TextBlock Text="{ext:LocTr 'Containers.WrapPanel'}" Style="{DynamicResource Heading3Style}"/>
                         <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Height="120" Margin="0,0,0,15">
                             <WrapPanel>
                                 <Rectangle Fill="#00B7C3" Width="80" Height="50" Margin="5"/>
@@ -449,7 +452,7 @@
                             </WrapPanel>
                         </Border>
 
-                        <TextBlock Text="{Tr 'Containers.DockPanel'}" Style="{DynamicResource Heading3Style}"/>
+                        <TextBlock Text="{ext:LocTr 'Containers.DockPanel'}" Style="{DynamicResource Heading3Style}"/>
                         <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Height="120" Margin="0,0,0,15">
                             <DockPanel>
                                 <Rectangle Fill="{DynamicResource PrimaryBrush}" Width="40" DockPanel.Dock="Left" Margin="3"/>
@@ -460,7 +463,7 @@
                             </DockPanel>
                         </Border>
 
-                        <TextBlock Text="{Tr 'Containers.Canvas'}" Style="{DynamicResource Heading3Style}"/>
+                        <TextBlock Text="{ext:LocTr 'Containers.Canvas'}" Style="{DynamicResource Heading3Style}"/>
                         <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Height="120" Margin="0,0,0,15">
                             <Canvas>
                                 <Rectangle Fill="#6db3af" Width="50" Height="50" Canvas.Left="10" Canvas.Top="10"/>
@@ -474,7 +477,7 @@
 
 
             <!-- ВКЛАДКА 5: Работа с данными -->
-            <TabItem Header="{Tr 'Tab.Data'}">
+            <TabItem Header="{ext:LocTr 'Tab.Data'}">
                 <Grid Margin="10">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
@@ -483,121 +486,148 @@
                     </Grid.ColumnDefinitions>
 
                     <!-- ЛЕВАЯ ТАБЛИЦА -->
-                    <StackPanel Grid.Column="0">
-                        <TextBlock Text="{Tr 'Data.SourceTable'}" Style="{DynamicResource Heading2Style}"/>
-                        <ToolBarTray>
+                    <Grid Grid.Column="0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Text="{ext:LocTr 'Data.SourceTable'}" Style="{DynamicResource Heading2Style}"/>
+
+                        <ToolBarTray Grid.Row="1">
                             <ToolBar>
-                                <Button Content="{Tr 'Data.Add'}" Command="{Binding AddCommand}" Style="{DynamicResource PrimaryButtonStyle}"/>
+                                <Button Content="{ext:LocTr 'Data.Add'}" Command="{Binding AddCommand}" Style="{DynamicResource PrimaryButtonStyle}"/>
                                 <Separator/>
-                                <Button Content="{Tr 'Data.Delete'}" 
-                            Command="{Binding DeleteSourceCommand}" 
-                            CommandParameter="{Binding SelectedItems, Source={x:Reference SourceGrid}}" 
-                            Style="{DynamicResource PrimaryButtonStyle}"/>
+                                <Button Content="{ext:LocTr 'Data.Delete'}" 
+                                        Command="{Binding DeleteSourceCommand}" 
+                                        CommandParameter="{Binding SelectedItems, Source={x:Reference SourceGrid}}" 
+                                        Style="{DynamicResource PrimaryButtonStyle}"/>
                                 <Separator/>
-                                <Button Content="{Tr 'Data.Copy'}" 
-                            Command="{Binding CopyCommand}" 
-                            CommandParameter="{Binding SelectedItems, Source={x:Reference SourceGrid}}" 
-                            Style="{DynamicResource PrimaryButtonStyle}"/>
+                                <Button Content="{ext:LocTr 'Data.Copy'}" 
+                                        Command="{Binding CopyCommand}" 
+                                        CommandParameter="{Binding SelectedItems, Source={x:Reference SourceGrid}}" 
+                                        Style="{DynamicResource PrimaryButtonStyle}"/>
                             </ToolBar>
                         </ToolBarTray>
-                        <DataGrid x:Name="SourceGrid"
-                      ItemsSource="{Binding SourceShades}"
-                      SelectionMode="Extended"
-                      ClipboardCopyMode="None"
-                      CanUserDeleteRows="False"
-                      AutoGenerateColumns="False" IsReadOnly="True" Margin="0,10,0,0">
+
+                        <DataGrid Grid.Row="2"
+                                  x:Name="SourceGrid"
+                                  ItemsSource="{Binding SourceShades}"
+                                  SelectionMode="Extended"
+                                  ClipboardCopyMode="None"
+                                  CanUserDeleteRows="False"
+                                  AutoGenerateColumns="False" 
+                                  IsReadOnly="True" 
+                                  Margin="0,10,0,0">
                             <DataGrid.InputBindings>
                                 <KeyBinding Key="C" Modifiers="Ctrl" 
-                                Command="{Binding CopyCommand}" 
-                                CommandParameter="{Binding SelectedItems, RelativeSource={RelativeSource AncestorType=DataGrid}}"/>
+                                            Command="{Binding CopyCommand}" 
+                                            CommandParameter="{Binding SelectedItems, RelativeSource={RelativeSource AncestorType=DataGrid}}"/>
                                 <KeyBinding Key="V" Modifiers="Ctrl" 
-                                Command="{Binding PasteCommand}"/>
+                                            Command="{Binding PasteCommand}"/>
+                                <KeyBinding Key="X" Modifiers="Ctrl" 
+            Command="{Binding CutCommand}" 
+            CommandParameter="{Binding SelectedItems, RelativeSource={RelativeSource AncestorType=DataGrid}}"/>
+
                                 <KeyBinding Key="Delete" 
-                                Command="{Binding DeleteSourceCommand}" 
-                                CommandParameter="{Binding SelectedItems, RelativeSource={RelativeSource AncestorType=DataGrid}}"/>
+                                            Command="{Binding DeleteSourceCommand}" 
+                                            CommandParameter="{Binding SelectedItems, RelativeSource={RelativeSource AncestorType=DataGrid}}"/>
                             </DataGrid.InputBindings>
                             <DataGrid.Columns>
-                                <DataGridTemplateColumn Header="{Tr 'Data.ColColor'}" Width="60">
+                                <DataGridTemplateColumn Header="{ext:LocTr 'Data.ColColor'}" Width="Auto">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
-                                            <Border Background="{Binding ColorBrush}" Height="20" Margin="2"/>
+                                            <Border Background="{Binding ColorBrush}" Height="20" MinWidth="40" Margin="2"/>
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>
                                 <DataGridTextColumn Header="RGB" Binding="{Binding RgbCode}" Width="*"/>
-                                <DataGridTextColumn Header="{Tr 'Data.ColName'}" Binding="{Binding Name}" Width="*"/>
+                                <DataGridTextColumn Header="{ext:LocTr 'Data.ColName'}" Binding="{Binding Name}" Width="*"/>
                             </DataGrid.Columns>
                         </DataGrid>
-                    </StackPanel>
+                    </Grid>
 
                     <Border Grid.Column="1" Width="1" Background="{DynamicResource BorderBrush}" Margin="20,0"/>
 
                     <!-- ПРАВАЯ ТАБЛИЦА -->
-                    <StackPanel Grid.Column="2">
-                        <TextBlock Text="{Tr 'Data.TargetTable'}" Style="{DynamicResource Heading2Style}"/>
-                        <ToolBarTray>
+                    <Grid Grid.Column="2">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Text="{ext:LocTr 'Data.TargetTable'}" Style="{DynamicResource Heading2Style}"/>
+
+                        <ToolBarTray Grid.Row="1">
                             <ToolBar>
-                                <Button Content="{Tr 'Data.Paste'}" Command="{Binding PasteCommand}" Style="{DynamicResource PrimaryButtonStyle}"/>
+                                <Button Content="{ext:LocTr 'Data.Paste'}" Command="{Binding PasteCommand}" Style="{DynamicResource PrimaryButtonStyle}"/>
                                 <Separator/>
-                                <Button Content="{Tr 'Data.Clear'}" Command="{Binding ClearTargetCommand}" Style="{DynamicResource PrimaryButtonStyle}"/>
+                                <Button Content="{ext:LocTr 'Data.Clear'}" Command="{Binding ClearTargetCommand}" Style="{DynamicResource PrimaryButtonStyle}"/>
                             </ToolBar>
                         </ToolBarTray>
-                        <DataGrid x:Name="TargetGrid"
-                      ItemsSource="{Binding TargetShades}"
-                      SelectionMode="Extended"
-                      ClipboardCopyMode="None"
-                      CanUserDeleteRows="False"
-                      AutoGenerateColumns="False" IsReadOnly="True" Margin="0,10,0,0">
+
+                        <DataGrid Grid.Row="2"
+                                  x:Name="TargetGrid"
+                                  ItemsSource="{Binding TargetShades}"
+                                  SelectionMode="Extended"
+                                  ClipboardCopyMode="None"
+                                  CanUserDeleteRows="False"
+                                  AutoGenerateColumns="False" 
+                                  IsReadOnly="True" 
+                                  Margin="0,10,0,0">
                             <DataGrid.InputBindings>
                                 <KeyBinding Key="V" Modifiers="Ctrl" 
-                                Command="{Binding PasteCommand}"/>
+                                            Command="{Binding PasteCommand}"/>
                                 <KeyBinding Key="Delete" 
-                                Command="{Binding DeleteTargetCommand}" 
-                                CommandParameter="{Binding SelectedItems, RelativeSource={RelativeSource AncestorType=DataGrid}}"/>
+                                            Command="{Binding DeleteTargetCommand}" 
+                                            CommandParameter="{Binding SelectedItems, RelativeSource={RelativeSource AncestorType=DataGrid}}"/>
                             </DataGrid.InputBindings>
                             <DataGrid.Columns>
-                                <DataGridTemplateColumn Header="{Tr 'Data.ColColor'}" Width="60">
+                                <DataGridTemplateColumn Header="{ext:LocTr 'Data.ColColor'}" Width="Auto">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
-                                            <Border Background="{Binding ColorBrush}" Height="20" Margin="2"/>
+                                            <Border Background="{Binding ColorBrush}" Height="20" MinWidth="40" Margin="2"/>
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>
                                 <DataGridTextColumn Header="RGB" Binding="{Binding RgbCode}" Width="*"/>
-                                <DataGridTextColumn Header="{Tr 'Data.ColName'}" Binding="{Binding Name}" Width="*"/>
+                                <DataGridTextColumn Header="{ext:LocTr 'Data.ColName'}" Binding="{Binding Name}" Width="*"/>
                             </DataGrid.Columns>
                         </DataGrid>
-                    </StackPanel>
+                    </Grid>
 
                 </Grid>
             </TabItem>
 
 
+
             <!-- ВКЛАДКА 6: Типы привязок -->
-            <TabItem Header="{Tr 'Tab.Bindings'}">
+            <TabItem Header="{ext:LocTr 'Tab.Bindings'}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <StackPanel Margin="20" MaxWidth="600" HorizontalAlignment="Left">
-                        <TextBlock Text="{Tr 'Bindings.Title'}" Style="{DynamicResource Heading1Style}"/>
-                        <TextBlock Text="{Tr 'Bindings.Subtitle'}"
+                    <StackPanel Margin="20" MaxWidth="900" HorizontalAlignment="Left">
+                        <TextBlock Text="{ext:LocTr 'Bindings.Title'}" Style="{DynamicResource Heading1Style}"/>
+                        <TextBlock Text="{ext:LocTr 'Bindings.Subtitle'}"
                        Style="{DynamicResource CaptionStyle}" Margin="0,0,0,15"/>
 
-                        <GroupBox Header="{Tr 'Bindings.OneTime'}">
+                        <GroupBox Header="{ext:LocTr 'Bindings.OneTime'}">
                             <TextBox Text="{Binding FontSize, Mode=OneTime, StringFormat={}{0:F0}}" Margin="10"/>
                         </GroupBox>
 
-                        <GroupBox Header="{Tr 'Bindings.OneWay'}">
+                        <GroupBox Header="{ext:LocTr 'Bindings.OneWay'}">
                             <TextBox Text="{Binding FontSize, Mode=OneWay, StringFormat={}{0:F0}}" Margin="10"/>
                         </GroupBox>
 
-                        <GroupBox Header="{Tr 'Bindings.TwoWayProp'}">
+                        <GroupBox Header="{ext:LocTr 'Bindings.TwoWayProp'}">
                             <TextBox Text="{Binding FontSize, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:F0}}" Margin="10"/>
                         </GroupBox>
 
-                        <GroupBox Header="{Tr 'Bindings.TwoWayLost'}">
+                        <GroupBox Header="{ext:LocTr 'Bindings.TwoWayLost'}">
                             <TextBox Text="{Binding FontSize, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:F0}}" Margin="10"/>
                         </GroupBox>
 
-                        <TextBlock Text="{Tr 'Bindings.CurrentVal'}" Style="{DynamicResource Heading3Style}" Margin="0,20,0,5"/>
+                        <TextBlock Text="{ext:LocTr 'Bindings.CurrentVal'}" Style="{DynamicResource Heading3Style}" Margin="0,20,0,5"/>
 
                         <TextBlock Text="{Binding FontSize}" FontSize="32" Foreground="{DynamicResource PrimaryBrush}"/>
                     </StackPanel>

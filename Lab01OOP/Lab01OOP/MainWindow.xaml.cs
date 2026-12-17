@@ -18,7 +18,7 @@ namespace Lab01OOP
             DataContext = new MainViewModel();
         }
 
-        private static void PreInitialize()
+        private static void PreInitialize() // Загружает словарь и определяет язык системы
         {
             List<Assembly> assemblies = new List<Assembly>
             {
@@ -28,7 +28,6 @@ namespace Lab01OOP
             LocalizationLoader.Instance.FileLanguageLoaders
                 .Add(new EmbeddedResourceFileLoader(assemblies));
 
-            // ВАЖНО: имя файла должно совпадать с реальным
             LocalizationLoader.Instance.AddFile("Lab01OOP/Resources/translate.loc.json");
 
             JsonMissingTranslationsLogger.EnableLogFor(Loc.Instance);

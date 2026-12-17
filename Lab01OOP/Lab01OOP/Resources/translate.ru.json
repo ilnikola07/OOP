@@ -1,0 +1,49 @@
+{
+  "App.Title": "Лабораторная работа 2",
+  "Tab.Main": "Основное",
+  "Tab.Palette": "Цветовая палитра",
+  "Tab.Controls": "Элементы управления",
+  "Tab.Containers": "Контейнеры компоновки",
+  "Tab.Data": "Работа с данными",
+  "Tab.Bindings": "Типы привязок",
+  
+  "Settings.Personalization": "Настройки персонализации",
+  "Settings.Theme": "Тема приложения:",
+  "Settings.Language": "Язык приложения:",
+  "Settings.Fonts": "Настройки шрифтов",
+  "Settings.Font": "Шрифт:",
+  "Settings.FontSize": "Размер шрифта:",
+  
+  "Theme.Light": "Светлая",
+  "Theme.Dark": "Тёмная",
+  "Theme.System": "Системная",
+  
+  "Lang.Russian": "Русский",
+  "Lang.English": "English",
+  
+  "Palette.CurrentTheme": "Текущая тема: {0}",
+  "Palette.MainColors": "Основные и индикаторные цвета",
+  "Palette.Shades": "Палитра оттенков (10 оттенков для каждого цвета)",
+  
+  "Color.Main": "Основной",
+  "Color.Accent": "Акцентный",
+  "Color.Success": "Успех",
+  "Color.Error": "Ошибка",
+  "Color.Info": "Информация",
+  
+  "Data.SourceTable": "Исходная таблица",
+  "Data.TargetTable": "Целевая таблица",
+  "Data.Add": "Добавить",
+  "Data.Delete": "Удалить",
+  "Data.Copy": "Копировать",
+  "Data.Paste": "Вставить",
+  "Data.Clear": "Очистить",
+  
+  "Binding.Demo": "Демонстрация режимов привязки",
+  "Binding.Hint": "Измените значение на слайдере вкладки «Основное» и наблюдайте, какие поля обновятся.",
+  "Binding.OneTime": "OneTime (значение фиксируется при загрузке)",
+  "Binding.OneWay": "OneWay (только из ViewModel в UI)",
+  "Binding.TwoWayProp": "TwoWay + PropertyChanged (мгновенное обновление)",
+  "Binding.TwoWayLost": "TwoWay + LostFocus (обновление при потере фокуса)",
+  "Binding.CurrentValue": "Текущее значение FontSize в ViewModel:"
+}

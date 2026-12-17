@@ -8,6 +8,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Collections;
 using System.Collections.Generic;
+using Lab01OOP.TranslateExt;
 
 namespace Lab01OOP.ViewModels
 {
@@ -65,7 +66,12 @@ namespace Lab01OOP.ViewModels
             {
                 _selectedLanguage = value;
                 OnPropertyChanged();
-                Loc.Instance.CurrentLanguage = (value == "English") ? "en" : "ru";
+
+                string code = "ru";
+                if (value == "English") code = "en";
+                else if (value == "Français") code = "fr";
+
+                HybridLocalizationManager.Instance.CurrentLanguage = code;
             }
         }
 
@@ -84,7 +90,7 @@ namespace Lab01OOP.ViewModels
         }
 
         public ObservableCollection<string> Languages { get; } =
-            new ObservableCollection<string> { "Русский", "English" };
+    new ObservableCollection<string> { "Русский", "English", "Français" };
 
         public ObservableCollection<string> Fonts { get; } =
             new ObservableCollection<string>(FontsHelper.GetSystemFontNames());
@@ -113,17 +119,19 @@ namespace Lab01OOP.ViewModels
         public ObservableCollection<ColorShade> TargetShades { get; } = new ObservableCollection<ColorShade>();
 
         private List<ColorShade> _clipboardShades = new List<ColorShade>();
+        private readonly Random _rnd = new Random();
 
         public ICommand AddCommand { get; }
         public ICommand DeleteSourceCommand { get; }
         public ICommand DeleteTargetCommand { get; }
         public ICommand CopyCommand { get; }
         public ICommand PasteCommand { get; }
+        public ICommand CutCommand { get; }
         public ICommand ClearTargetCommand { get; }
 
         public MainViewModel()
         {
-            // Устанавливаем Светлую тему по умолчанию при старте
+            // Светлая тема по умолчанию при старте
             _selectedTheme = Themes[0];
 
             // Тестовые данные для исходной таблицы
@@ -134,18 +142,21 @@ namespace Lab01OOP.ViewModels
 
             AddCommand = new RelayCommand(_ =>
             {
+                var color = Color.FromRgb(
+                    (byte)_rnd.Next(256),
+                    (byte)_rnd.Next(256),
+                    (byte)_rnd.Next(256));
+
                 SourceShades.Add(new ColorShade
                 {
-                    ColorBrush = new SolidColorBrush(Color.FromRgb(
-                        (byte)(new Random().Next(256)),
-                        (byte)(new Random().Next(256)),
-                        (byte)(new Random().Next(256)))),
-                    RgbCode = "#RANDOM",
+                    ColorBrush = new SolidColorBrush(color),
+                    RgbCode = $"#{color.R:X2}{color.G:X2}{color.B:X2}", // заодно покажет реальный HEX вместо #RANDOM
                     NameKey = "Color.New",
                     IsNewColor = true,
                     Index = SourceShades.Count + 1
                 });
             });
+
 
 
             DeleteSourceCommand = new RelayCommand(param =>
@@ -179,6 +190,21 @@ namespace Lab01OOP.ViewModels
                 }
             }, param => param is IList list && list.Count > 0);
 
+            CutCommand = new RelayCommand(param =>
+            {
+                if (param is IList selectedItems && selectedItems.Count > 0)
+                {
+                    var itemsToCut = selectedItems.Cast<ColorShade>().ToList();
+                    _clipboardShades = itemsToCut;
+                    foreach (var item in itemsToCut)
+                    {
+                        SourceShades.Remove(item);
+                    }
+                    CommandManager.InvalidateRequerySuggested();
+                }
+            }, param => param is IList list && list.Count > 0);
+
+
             PasteCommand = new RelayCommand(_ =>
             {
                 foreach (var item in _clipboardShades)
@@ -208,16 +234,12 @@ namespace Lab01OOP.ViewModels
     public class ThemeOption : INotifyPropertyChanged
     {
         public string Key { get; }
-        public string Title => Loc.Instance.Translate(Key);
-
+        public string Title => HybridLocalizationManager.Instance.Translate(Key);
         public ThemeOption(string key)
         {
             Key = key;
-            Loc.Instance.PropertyChanged += (s, e) =>
-            {
-                if (e.PropertyName == nameof(Loc.CurrentLanguage) || string.IsNullOrEmpty(e.PropertyName))
-                    PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Title)));
-            };
+            HybridLocalizationManager.Instance.LanguageChanged += (s, e) =>
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Title)));
         }
 
         public event PropertyChangedEventHandler PropertyChanged;
@@ -241,13 +263,13 @@ namespace Lab01OOP.ViewModels
                 if (string.IsNullOrEmpty(NameKey))
                     return _customName;
 
-                string baseName = Loc.Instance.Translate(NameKey);
+                string baseName = HybridLocalizationManager.Instance.Translate(NameKey);
 
                 if (Index > 0)
                     baseName += IsNewColor ? $" #{Index}" : $" ({Index})";
 
                 if (IsCopy)
-                    baseName += $" {Loc.Instance.Translate("Color.Copy")}";
+                    baseName += $" {HybridLocalizationManager.Instance.Translate("Color.Copy")}";
 
                 return baseName;
             }
@@ -256,10 +278,9 @@ namespace Lab01OOP.ViewModels
 
         public ColorShade()
         {
-            Loc.Instance.PropertyChanged += (s, e) =>
+            HybridLocalizationManager.Instance.LanguageChanged += (s, e) =>
             {
-                if (!string.IsNullOrEmpty(NameKey) &&
-                    (e.PropertyName == nameof(Loc.CurrentLanguage) || string.IsNullOrEmpty(e.PropertyName)))
+                if (!string.IsNullOrEmpty(NameKey))
                 {
                     PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Name)));
                 }
@@ -305,18 +326,12 @@ namespace Lab01OOP.ViewModels
         public bool IsActive { get; set; }
 
         public string Title => !string.IsNullOrEmpty(TitleKey)
-            ? Loc.Instance.Translate(TitleKey)
-            : string.Empty;
-
+     ? HybridLocalizationManager.Instance.Translate(TitleKey)
+     : string.Empty;
         public SampleItem()
         {
-            Loc.Instance.PropertyChanged += (s, e) =>
-            {
-                if (e.PropertyName == nameof(Loc.CurrentLanguage) || string.IsNullOrEmpty(e.PropertyName))
-                {
-                    PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Title)));
-                }
-            };
+            HybridLocalizationManager.Instance.LanguageChanged += (s, e) =>
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Title)));
         }
 
         public event PropertyChangedEventHandler PropertyChanged;

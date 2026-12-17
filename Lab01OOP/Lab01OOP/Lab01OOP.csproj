@@ -67,6 +67,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Page Include="Resources\Strings.en.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Compile Include="TranslateExt\HybridLocalizationManager.cs" />
     <Compile Include="TranslateExt\EmbeddedResourceFileLoader.cs" />
     <Compile Include="ViewModels\MainViewModel.cs" />
     <Compile Include="ViewModels\RelayCommand.cs" />

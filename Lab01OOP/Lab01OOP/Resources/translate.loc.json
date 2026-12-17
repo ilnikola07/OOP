@@ -1,7 +1,7 @@
 {
   "App.Title": {
-    "ru": "Лабораторная работа 2",
-    "en": "Laboratory Work 2"
+    "ru": "Лабораторная работа 2-3",
+    "en": "Laboratory Work 2-3"
   },
   "Tab.Main": {
     "ru": "Основное",
@@ -387,6 +387,43 @@
     "ru": "DockPanel (Панель закрепления)",
     "en": "DockPanel (Dock Panel)"
   },
+    "Controls.Item1": {
+    "ru": "Элемент 1",
+    "en": "Item 1"
+  },
+  "Controls.Item2": {
+    "ru": "Элемент 2",
+    "en": "Item 2"
+  },
+  "Controls.Item3": {
+    "ru": "Элемент 3",
+    "en": "Item 3"
+  },
+  "Controls.RichThis": {
+    "ru": "Это ",
+    "en": "This is "
+  },
+  "Controls.RichBold": {
+    "ru": "жирный",
+    "en": "bold"
+  },
+  "Controls.RichAnd": {
+    "ru": " и ",
+    "en": " and "
+  },
+  "Controls.RichItalic": {
+    "ru": "курсивный",
+    "en": "italic"
+  },
+  "Controls.RichTextEnd": {
+    "ru": " текст.",
+    "en": " text."
+  },
+  "Controls.Caption": {
+    "ru": "Подпись (Caption)",
+    "en": "Caption (Caption)"
+  },
+
   "Containers.Canvas": {
     "ru": "Canvas (Холст)",
     "en": "Canvas (Canvas)"
@@ -424,6 +461,8 @@
   "Color.Copy": {
     "ru": "(копия)",
     "en": "(copy)"
+
+
   }
 
 
